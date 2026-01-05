@@ -1,4 +1,5 @@
 import React, { useRef, useEffect, useState } from 'react';
+import Hls from 'hls.js';
 
 /**
  * VideoPlayer Component
@@ -25,9 +26,9 @@ const VideoPlayer = ({ src, poster, onEnded, onError }) => {
     // Check if HLS stream
     const isHLS = src.includes('.m3u8');
 
-    if (isHLS && window.Hls && window.Hls.isSupported()) {
+    if (isHLS && Hls && Hls.isSupported()) {
       // Use HLS.js for HLS streams
-      const hls = new window.Hls({
+      const hls = new Hls({
         enableWorker: true,
         lowLatencyMode: true,
         backBufferLength: 90,
@@ -36,11 +37,11 @@ const VideoPlayer = ({ src, poster, onEnded, onError }) => {
       hls.loadSource(src);
       hls.attachMedia(video);
 
-      hls.on(window.Hls.Events.MANIFEST_PARSED, () => {
+      hls.on(Hls.Events.MANIFEST_PARSED, () => {
         setIsLoading(false);
       });
 
-      hls.on(window.Hls.Events.ERROR, (event, data) => {
+      hls.on(Hls.Events.ERROR, (event, data) => {
         if (data.fatal) {
           setError('Failed to load HLS stream');
           onError?.(data);
