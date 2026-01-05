@@ -278,6 +278,15 @@ function App() {
               </div>
             </div>
           </div>
+          
+          {/* Professional Signature */}
+          <div className="mt-6 pt-6 border-t border-white/5">
+            <div className="text-center">
+              <p className="text-xs text-slate-500 font-mono">
+                © {new Date().getFullYear()} Designed & Architected by <span className="text-slate-400 font-medium">Muadh George</span>
+              </p>
+            </div>
+          </div>
         </div>
       </footer>
     </div>
